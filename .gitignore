@@ -1,0 +1,21 @@
+# Build artifacts
+*.obj
+*.exe
+*.o
+*.ilk
+*.pdb
+*.lib
+*.exp
+*.res
+
+# Editor junk
+*.swp
+*~
+.vscode/
+.idea/
+
+# OS junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+output.txt
