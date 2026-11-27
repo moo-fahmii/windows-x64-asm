@@ -24,6 +24,7 @@ foundation for analyzing Windows malware in x64dbg and Ghidra.
 | 01 | [msgbox](01-msgbox/) | GUI output via MessageBoxA, 4 register args, shadow space + alignment |
 | 02 | [hello-console](02-hello-console/) | Console output via GetStdHandle + WriteConsoleA, 5th arg on stack, handle preservation |
 | 03 | [file-write](03-file-write/) | File I/O via CreateFileA + WriteFile + CloseHandle, 7-arg call, INVALID_HANDLE_VALUE check |
+| 04 | [process-enum](04-process-enum/) | Process discovery via `CreateToolhelp32Snapshot` + `Process32First/Next`, `PROCESSENTRY32` struct |
 
 ## Environment
 
