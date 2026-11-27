@@ -20,11 +20,11 @@ foundation for analyzing Windows malware in x64dbg and Ghidra.
 ## Projects
 
 | # | Project | Demonstrates |
-
+|---|---------|--------------|
 | 01 | [msgbox](01-msgbox/) | GUI output via MessageBoxA, 4 register args, shadow space + alignment |
 | 02 | [hello-console](02-hello-console/) | Console output via GetStdHandle + WriteConsoleA, 5th arg on stack, handle preservation |
 | 03 | [file-write](03-file-write/) | File I/O via CreateFileA + WriteFile + CloseHandle, 7-arg call, INVALID_HANDLE_VALUE check |
-| 04 | [process-enum](04-process-enum/) | Process discovery via `CreateToolhelp32Snapshot` + `Process32First/Next`, `PROCESSENTRY32` struct |
+| 04 | [process-enum](04-process-enum/) | Process discovery via CreateToolhelp32Snapshot + Process32First/Next, PROCESSENTRY32 struct |
 
 ## Environment
 
@@ -54,6 +54,7 @@ Or with /console for console apps:
 - Stack alignment: RSP % 16 == 8 at function entry, RSP % 16 == 0 before every call
 - Handle returns: CreateFileA returns INVALID_HANDLE_VALUE (-1) on failure, not NULL
 - Callee-saved registers: RBX, RBP, RDI, RSI, R12-R15 preserved across calls
+- BOOL returns: Process32First/Next return 32-bit BOOL, check with test eax, eax
 - DLL linking: GoLink takes DLL names directly (not -lfoo like Linux)
 
 ## Notes
@@ -61,7 +62,7 @@ Or with /console for console apps:
 - _start is the entry point - the Windows loader calls it directly
 - Every _start ends in ExitProcess, never ret (no return address on the stack)
 - RDI and RSI are callee-saved on Windows - opposite of Linux SysV
-- All strings are null-terminated (db  ..., 0) because Win32 APIs expect C strings
+- All strings are null-terminated (db ..., 0) because Win32 APIs expect C strings
 
 ## License
 
